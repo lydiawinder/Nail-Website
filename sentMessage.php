@@ -1,3 +1,15 @@
+<?php
+session_start();
+$sessId = session_id();
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $_SESSION["contact"] = [
+        "name"    => trim($_POST["name"] ?? ""),
+        "email"   => trim($_POST["email"] ?? ""),
+        "message" => trim($_POST["message"] ?? ""),
+    ];
+}
+$contact = $_SESSION["contact"] ?? ["name" => "", "email" => "", "message" => ""];
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,13 +32,14 @@
 
     <main>
         <h3 id="messageH3">The following message has been sent:</h3>
-        <p>Name: <span id="submitted-name"></span></p>
-        <p>Email: <span id="submitted-email"></span></p>
-        <p>Message: <span id="submitted-message"></span></p>
+        <p>Session ID: <span id="session-id"><?= htmlspecialchars($sessId) ?></span></p>
+        <p>Name: <span id="submitted-name"><?= htmlspecialchars($contact["name"]) ?></span></p>
+        <p>Email: <span id="submitted-email"><?= htmlspecialchars($contact["email"]) ?></span></p>
+        <p>Message: <span id="submitted-message"><?= htmlspecialchars($contact["message"]) ?></span></p>
 
         <button type="back" onclick="window.location.href='index.html'">Go Back</button>
     </main>
 
     <footer>Lydia Winder</footer>
 </body>
-</html>
+</html>

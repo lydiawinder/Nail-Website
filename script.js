@@ -50,17 +50,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-  const urlParams = new URLSearchParams(window.location.search);
-
-  for (const field of ['name', 'email', 'message']) {
-    const output = document.getElementById(`submitted-${field}`);
-    if (output) {
-      output.textContent = urlParams.get(field) || '';
-    }
-  }
-});
-
 /* Shop page: cart and order form */
 document.addEventListener('DOMContentLoaded', () => {
   const colorSelect = document.getElementById('color');
@@ -77,6 +66,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const orderMessage = document.getElementById('orderMessage');
 
   let cart = [];
+
+  // The cart lives in the PHP session (cart.php); load it, and save after each change.
+  function saveCart() {
+    fetch('cart.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(cart),
+    }).catch(() => {});
+  }
 
   const money = (n) => `$${n.toFixed(2)}`;
 
@@ -118,6 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
       removeBtn.addEventListener('click', () => {
         cart.splice(index, 1);
         renderCart();
+        saveCart();
       });
       actionCell.appendChild(removeBtn);
       row.appendChild(actionCell);
@@ -151,6 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     qtyInput.value = 1;
     updateItemTotal();
     renderCart();
+    saveCart();
   });
 
   orderBtn.addEventListener('click', () => {
@@ -163,10 +163,21 @@ document.addEventListener('DOMContentLoaded', () => {
     orderMessage.hidden = false;
     cart = [];
     renderCart();
+    saveCart();
   });
 
   updateItemTotal();
   renderCart();
+
+  fetch('cart.php')
+    .then((res) => res.json())
+    .then((saved) => {
+      if (Array.isArray(saved)) {
+        cart = saved;
+        renderCart();
+      }
+    })
+    .catch(() => {});
 });
 
 /* Confetti: pink hearts and flowers, drawn on a full-page canvas */
