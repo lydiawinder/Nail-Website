@@ -1,0 +1,4 @@
+# Uploaded files are data only: never run them as PHP.
+php_flag engine off
+RemoveHandler .php .phtml
+Options -ExecCGI

@@ -153,17 +153,39 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCart();
   });
 
-  orderBtn.addEventListener('click', () => {
+  orderBtn.addEventListener('click', async () => {
     if (cart.length === 0) return;
-    launchConfetti(orderBtn);
-    const count = cart.reduce((sum, item) => sum + item.qty, 0);
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    orderMessage.textContent =
-      `Thank you! Your order of ${count} bottle${count === 1 ? '' : 's'} (${money(total)}) has been placed.`;
-    orderMessage.hidden = false;
-    cart = [];
-    renderCart();
-    saveCart();
+    orderBtn.disabled = true;
+    try {
+      const res = await fetch('order.php', { method: 'POST' });
+      if (res.status === 401) {
+        // Orders need an account: keep the cart and point to the login page.
+        orderMessage.textContent = 'Please ';
+        const link = document.createElement('a');
+        link.href = 'login.php';
+        link.textContent = 'log in';
+        orderMessage.append(link, ' to place your order. Your cart will be waiting for you.');
+        orderMessage.hidden = false;
+        return;
+      }
+      const data = await res.json();
+      if (!res.ok) {
+        orderMessage.textContent = data.error || 'Sorry, your order could not be placed.';
+        orderMessage.hidden = false;
+        return;
+      }
+      launchConfetti(orderBtn);
+      showPopup('Your order has been placed!');
+      orderMessage.textContent =
+        `Thank you! Your order of ${data.count} bottle${data.count === 1 ? '' : 's'} (${money(data.total)}) has been placed.`;
+      orderMessage.hidden = false;
+      cart = [];
+    } catch (err) {
+      orderMessage.textContent = 'Sorry, your order could not be placed. Please try again.';
+      orderMessage.hidden = false;
+    } finally {
+      renderCart();
+    }
   });
 
   updateItemTotal();
@@ -179,6 +201,39 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .catch(() => {});
 });
+
+/* Dynamic JavaScript:Pop-up message with an OK button */
+function showPopup(message) {
+  const overlay = document.createElement('div');
+  overlay.className = 'popup-overlay';
+
+  const box = document.createElement('div');
+  box.className = 'popup-box';
+  box.setAttribute('role', 'alertdialog');
+  box.setAttribute('aria-label', message);
+
+  const text = document.createElement('p');
+  text.textContent = message;
+
+  const ok = document.createElement('button');
+  ok.type = 'button';
+  ok.textContent = 'OK';
+
+  function close() {
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+  }
+  ok.addEventListener('click', close);
+  document.addEventListener('keydown', onKey);
+
+  box.append(text, ok);
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  ok.focus();
+}
 
 /* Confetti: pink hearts and flowers, drawn on a full-page canvas */
 const CONFETTI_COLORS = ['#F5B7BD', '#D88291', '#9e244e', '#7A002B', '#f6e6ec'];
@@ -286,4 +341,47 @@ document.addEventListener('DOMContentLoaded', () => {
     launchConfetti(form.querySelector('button[type="submit"]'));
     setTimeout(() => form.submit(), 1200);
   });
+});
+
+/* Header: Account button with a Log in / Log out dropdown */
+document.addEventListener('DOMContentLoaded', () => {
+  const header = document.querySelector('header');
+  if (!header) return;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'account-menu';
+  wrap.innerHTML =
+    '<button type="button" class="account-btn" aria-haspopup="true" aria-expanded="false">Account &#9662;</button>' +
+    '<ul class="account-dropdown" hidden="hidden"><li><a href="login.php">Log in</a></li></ul>';
+  header.appendChild(wrap);
+
+  const btn = wrap.querySelector('.account-btn');
+  const menu = wrap.querySelector('.account-dropdown');
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute('aria-expanded', String(open));
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+  document.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // Swap "Log in" for "Log out" when someone is signed in.
+  fetch('account.php', { cache: 'no-store' })
+    .then((res) => res.json())
+    .then((info) => {
+      if (info.loggedIn) {
+        menu.innerHTML = '<li class="account-name"></li><li><a href="logout.php">Log out</a></li>';
+        menu.querySelector('.account-name').textContent = 'Hi, ' + info.username;
+        // True only on the first page after logging in.
+        if (info.welcome) showPopup(`Welcome, ${info.username}!`);
+      }
+    })
+    .catch(() => { /* keep the Log in option */ });
 });
