@@ -48,7 +48,6 @@ function page_top(string $title, string $active = '', string $extraHead = ''): v
         'myNails.html'     => 'Nails by Me',
         'tutorials.html'   => 'Basic Tutorials',
         'shop.html'        => 'Shop',
-        'polish.html'      => 'Nail Polish',
         'contact.html'     => 'Contact Me',
         'saved.php'        => 'My Saved Pics',
         'technologies.html' => 'Technologies Used',
