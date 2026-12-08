@@ -1,0 +1,10 @@
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|js|css)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Serve the site's pages as XHTML
+<FilesMatch "^(contact|index|inspiration|myNails|polish|shop|technologies|tutorials)\.html$">
+    ForceType "application/xhtml+xml; charset=UTF-8"
+</FilesMatch>

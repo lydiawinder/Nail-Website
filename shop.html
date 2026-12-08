@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="Images/favicon.svg" />
     <title>Lydia's Nail Site</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&family=Gwendolyn:wght@400;700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Gwendolyn:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Cause:wght@100..900&amp;family=Gwendolyn:wght@400;700&amp;family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&amp;display=swap" rel="stylesheet" />
     
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer="defer"></script>
 </head>
 <body>
     <header>
@@ -24,7 +24,10 @@
             <li><a href="myNails.html" data-text="Nails by Me">Nails by Me</a></li>
             <li><a href="tutorials.html" data-text="Basic Tutorials">Basic Tutorials</a></li>
             <li><a href="shop.html" class="active" data-text="Shop">Shop</a></li>
+            <li><a href="polish.html" data-text="Nail Polish">Nail Polish</a></li>
             <li><a href="contact.html" data-text="Contact Me">Contact Me</a></li>
+            <li><a href="saved.php" data-text="My Saved Pics">My Saved Pics</a></li>
+            <li><a href="technologies.html" data-text="Technologies Used">Technologies Used</a></li>
         </ul>
     </nav>
 
@@ -62,7 +65,7 @@
                 </select>
             </label>
             <label>Quantity:
-                <input type="number" id="quantity" name="quantity" min="1" max="20" value="1">
+                <input type="number" id="quantity" name="quantity" min="1" max="20" value="1" />
             </label>
             <p class="line-total">Item total: <strong id="itemTotal">$0.00</strong></p>
             <button type="button" id="addToCart">Add to Cart</button>
@@ -71,18 +74,19 @@
         <section class="cart" aria-live="polite">
             <h2>Your Cart</h2>
             <p id="emptyCart">Your cart is empty.</p>
-            <table id="cartTable" hidden>
+            <table id="cartTable" hidden="hidden">
                 <thead>
                     <tr><th>Color</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr>
                 </thead>
                 <tbody id="cartBody"></tbody>
             </table>
             <p class="cart-total">Order total: <strong id="cartTotal">$0.00</strong></p>
-            <button type="button" id="placeOrder" disabled>Place Order</button>
-            <p id="orderMessage" class="order-message" hidden></p>
+            <button type="button" id="placeOrder" disabled="disabled">Place Order</button>
+            <p id="orderMessage" class="order-message" hidden="hidden"></p>
         </section>
     </div>
     </main>
+
+    <footer>Lydia Winder</footer>
 </body>
-<footer>Lydia Winder</footer>
 </html>

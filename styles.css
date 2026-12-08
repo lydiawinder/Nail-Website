@@ -62,7 +62,8 @@ nav ul {
     margin: 10px;
     padding: 0px;
     display: flex;          /* Lays items out horizontally side-by-side */
-    gap: 40px;              /* Adds spacing between each navigation item */
+    flex-wrap: wrap;
+    gap: 10px 40px;              /* Adds spacing between each navigation item */
     align-items: center;
     justify-content: center; 
 }
@@ -307,7 +308,16 @@ iframe {
 
 .video-container.vertical {
     width: 220px;
-    height: 390px;
+    height: 455px;
+    overflow: hidden;
+}
+
+/* Load the Pinterest embed at full size, then shrink it to fit, so it needs no scrollbar */
+.video-container.vertical iframe {
+    width: 345px;
+    height: 714px;
+    transform: scale(0.6377);
+    transform-origin: top left;
 }
 
 .video-container.horizontal {
@@ -334,6 +344,8 @@ iframe {
 
 
 #messageH3 {
+    font-size: 1.17em;
+    margin: 1em 0;
     font-family: Lato;
     text-align: left;
     padding: 0;
@@ -429,4 +441,176 @@ button:disabled {
     padding: 0.75rem;
     border-radius: 4px;
     background-color: #f6e6ec;
+}
+
+/* Accounts and Saved Pics */
+.auth-form input {
+    padding: 4px;
+    margin-left: 0.5rem;
+}
+
+.form-error {
+    background-color: #f6e6ec;
+    border-left: 4px solid #7A002B;
+    padding: 0.5rem 0.75rem;
+    margin: 0 0 0.5rem;
+}
+
+.saved-page {
+    font-family: lato;
+    margin: 0 10px 2rem;
+}
+
+.drop-zone {
+    border: 3px dashed #7A002B;
+    border-radius: 10px;
+    padding: 2rem 1rem;
+    text-align: center;
+    background-color: #fdf5f8;
+    transition: background-color 0.15s, transform 0.15s;
+}
+
+.drop-zone.drag-over {
+    background-color: #f6e6ec;
+    transform: scale(1.01);
+}
+
+.saved-status {
+    min-height: 1.5rem;
+}
+
+.saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.saved-grid figure {
+    margin: 0;
+    text-align: center;
+}
+
+.saved-grid img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.saved-grid .remove-btn {
+    margin-top: 0.4rem;
+    padding: 2px 10px;
+}
+
+/* Header account menu */
+header {
+    position: relative;
+}
+
+.account-menu {
+    position: absolute;
+    top: 12px;
+    right: 24px;
+    font-family: lato;
+    z-index: 10;
+}
+
+.account-btn {
+    background-color: #D88291;
+    color: #7A002B;
+    font-weight: 700;
+    padding: 6px 14px;
+}
+
+.account-btn:hover {
+    background-color: #f0b3bf;
+}
+
+.account-dropdown {
+    position: absolute;
+    right: 0;
+    margin: 4px 0 0;
+    padding: 4px 0;
+    list-style: none;
+    min-width: 150px;
+    background-color: #FFFFFF;
+    border: 1px solid #7A002B;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.account-dropdown[hidden] {
+    display: none;
+}
+
+.account-dropdown a,
+.account-name {
+    display: block;
+    padding: 8px 14px;
+    color: #7A002B;
+    text-decoration: none;
+}
+
+.account-name {
+    font-size: 0.85rem;
+    border-bottom: 1px solid #eee;
+}
+
+.account-dropdown a:hover {
+    background-color: #f6e6ec;
+}
+
+/* Nail Polish Page */
+.polish-display {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 60px;
+    padding: 20px 20px 40px;
+}
+
+.polish-display img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Technologies Used page */
+.tech-list {
+    font-family: lato;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    padding: 1rem 2rem 1rem 3rem;
+    line-height: 2;
+}
+
+/* Pop-up message */
+.popup-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+}
+
+.popup-box {
+    background: #f6e6ec;
+    border: 3px solid #7A002B;
+    border-radius: 12px;
+    padding: 1.5rem 2.5rem;
+    margin: 1rem;
+    text-align: center;
+    font-family: lato;
+    font-size: 1.3rem;
+}
+
+.popup-box button {
+    background: #7A002B;
+    color: #FFFFFF;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
 }
